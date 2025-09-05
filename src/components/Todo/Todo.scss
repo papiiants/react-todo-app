@@ -4,7 +4,6 @@
   row-gap: 24px;
   width: 100%;
   max-width: 404px;
-  min-height: 429px;
   padding: 24px;
   background-color: var(--color-white);
   border: var(--border);
@@ -12,7 +11,6 @@
   box-shadow: var(--box-shadow);
 
   &__title {
-    text-align: center;
     font-size: 24px;
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -20,11 +18,19 @@
 
   &__form {
     display: flex;
-    column-gap: 16px;
+    flex-direction: column;
+    row-gap: 26px;
   }
 
-  &_field {
+  &__row {
+    display: flex;
+    column-gap: 24px;
     width: 100%;
+
+    &:first-child {
+      display: grid;
+      grid-template-columns: 1fr 122px;
+    }
   }
 
   &__delete-all-button {
@@ -34,11 +40,6 @@
 
     &:hover {
       color: var(--color-gray-4);
-    }
-
-    &:not(.is-visible) {
-      opacity: 0;
-      visibility: hidden;
     }
   }
 
@@ -50,7 +51,7 @@
   }
 
   &__list {
-    --todoListRowGap: 8px;
+    --todoListRowGap: 30px;
 
     display: grid;
     row-gap: var(--todoListRowGap);
@@ -59,5 +60,16 @@
   &__empty-message {
     text-align: center;
     color: var(--color-gray-4);
+  }
+
+  &__sort {
+    display: flex;
+    column-gap: 10px;
+
+    & button {
+      font-size: 80%;
+      padding-inline: 7px;
+      height: 30px;
+    }
   }
 }

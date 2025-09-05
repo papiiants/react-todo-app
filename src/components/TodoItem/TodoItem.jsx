@@ -1,30 +1,54 @@
 import './TodoItem.scss'
+import {useState} from 'react'
 
-const TodoItem = () => {
+
+const TodoItem = (props) => {
+  const {
+    id,
+    name,
+    isComplete,
+    priority,
+    dueDate,
+    onClick,
+    onToggle,
+    } = props
+
+  const [isDisappearing, setIsDisappearing] = useState(false)
+
+  const formattedDate = dueDate ? new Date(dueDate).toLocaleDateString() : ''
+
+  function handleDelete() {
+    setIsDisappearing(true)
+    setTimeout(() => {
+      onClick(id)
+    }, 300)
+  }
 
   return (
     <li
-      className="todo__item todo-item"
-      data-js-todo-item
+      className={`
+      todo-item 
+      todo-item--${priority?.toLowerCase() || 'low'} 
+      ${isDisappearing ? 'is-disappearing' : ''}`}
     >
       <input
         className="todo-item__checkbox"
-        id="${id}"
+        id={id}
         type="checkbox"
-        // ${isChecked ? 'checked' : ''}
+        checked={isComplete}
+        onChange={() => onToggle(id)}
       />
       <label
         className="todo-item__label"
-        htmlFor="${id}"
-        data-js-todo-item-label
+        htmlFor={id}
       >
-        {/*${title}*/}
+        {name}
       </label>
       <button
         className="todo-item__delete-button"
-        data-js-todo-item-delete-button
         aria-label="Delete"
         title="Delete"
+        onClick={handleDelete}
       >
         <svg
           width="20"
@@ -35,12 +59,19 @@ const TodoItem = () => {
           <path
             d="M15 5L5 15M5 5L15 15"
             stroke="#757575"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       </button>
+      <div className="todo-item__extra">
+        <div className="todo-item__priority">{priority}</div>
+        {
+          dueDate &&
+          <div className="todo-item__due-date">{formattedDate}</div>
+        }
+      </div>
     </li>
   )
 }

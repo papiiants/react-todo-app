@@ -1,4 +1,7 @@
 .todo-item {
+  --priorityColor: var(--color-priority-low);
+
+  position: relative;
   display: flex;
   align-items: center;
   column-gap: 12px;
@@ -92,6 +95,40 @@
     * {
       pointer-events: none;
     }
+  }
+
+  &:last-child {
+    margin-bottom: 20px;
+  }
+
+  &__extra {
+    position: absolute;
+    left: 10px;
+    bottom: 0;
+    translate: 0 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: 5px;
+    padding: 2px 10px;
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--color-dark-2);
+    background-color: var(--priorityColor);
+    border: var(--border);
+    border-radius: 0 0 5px 5px;
+  }
+
+  &--low {
+    --priorityColor: var(--color-priority-low);
+  }
+
+  &--medium {
+    --priorityColor: var(--color-priority-medium);
+  }
+
+  &--high {
+    --priorityColor: var(--color-priority-high);
   }
 }
 

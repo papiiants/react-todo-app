@@ -1,7 +1,9 @@
-body {
+.todo-wrapper {
   display: flex;
   justify-content: center;
   align-items: start;
+  flex-wrap: wrap;
+  gap: 30px;
   min-height: 100vh;
   padding: 100px 30px;
   font-family: 'Motserrat', sans-serif;

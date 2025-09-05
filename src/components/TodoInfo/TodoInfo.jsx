@@ -1,19 +1,27 @@
 import './TodoInfo.scss'
 
-const TodoInfo = () => {
+const TodoInfo = (props) => {
+  const {
+    label,
+    todosCount,
+    onClick,
+    hasDeleteButton = true,
+  } = props
 
   return (
     <div className="todo__info">
       <div className="todo__total-tasks">
-        Total Tasks: <span>0</span>
+        {label}: <span>{todosCount}</span>
       </div>
-      <button
-        className="todo__delete-all-button"
-        type="button"
-        data-js-todo-delete-all-button
-      >
-        Delete All
-      </button>
+      {todosCount > 0 && hasDeleteButton &&
+        <button
+          className="todo__delete-all-button"
+          type="button"
+          onClick={onClick}
+        >
+          Clear
+        </button>
+      }
     </div>
   )
 }
